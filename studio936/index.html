@@ -217,6 +217,7 @@ form{padding:28px 22px}
 .wa-float{padding:16px}
 .foot-grid{grid-template-columns:1fr;gap:36px}
 }
+@media(max-width:420px){#cLauncher .c-label{font-size:.7rem;padding:8px 11px;right:64px}}
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 html{scroll-behavior:auto}
@@ -244,6 +245,7 @@ section[id],div[id="contact"]{scroll-margin-top:84px}
  .quote{margin-top:56px}.mobile-menu a{font-size:2rem}
  .lb-btn{width:44px;height:44px}.lb-prev{left:8px}.lb-next{right:8px}
 }
+@media(max-width:420px){#cLauncher .c-label{font-size:.7rem;padding:8px 11px;right:64px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -394,10 +396,6 @@ section[id],div[id="contact"]{scroll-margin-top:84px}
 </div>
 </div></footer>
 
-<a class="wa-float" href="https://wa.me/919554969594?text=Hello%20Studio%20936%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat with Studio 936 on WhatsApp">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.29-2.88c-.25-.43.25-.4.71-1.34a.45.45 0 0 0-.02-.42c-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.36.99 2.52c.12.16 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28z"/></svg>
-<span>Book on WhatsApp</span></a>
-
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
 <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
 <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
@@ -533,18 +531,18 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.bo
 (function(){var hr=new Date().getHours();var el2=document.getElementById("heroHours");if(el2)el2.textContent="Near Best Mega Mall · "+(hr>=11&&hr<21?"Open now · till 9 PM today":"Open daily 11 AM – 9 PM");})();
 </script>
 <script>document.querySelectorAll("img[data-asset]").forEach(function(i){i.src=ASSETS[i.getAttribute("data-asset")];});</script>
-<!-- 936 Beauty Concierge — frontend-only demo prototype. No AI API, no backend. -->
+<!-- Studio AI Chatbot — frontend-only demo prototype. No AI API, no backend. -->
 <style id="concierge-css">
-.wa-float{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
-#cLauncher{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;width:60px;height:60px;border-radius:50%;border:1px solid rgba(250,246,239,.5);background:#211a13;color:#faf6ef;cursor:pointer;box-shadow:0 18px 38px -12px rgba(20,16,12,.55);font:600 .95rem Georgia,serif;letter-spacing:.06em;display:grid;place-items:center;transition:transform .3s}
+#cLauncher{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;width:56px;height:56px;border-radius:50%;border:0;background:#1e2b22;color:#fff;cursor:pointer;box-shadow:0 18px 36px -14px rgba(0,0,0,.45);display:grid;place-items:center;padding:0;transition:transform .3s}
 #cLauncher:hover{transform:translateY(-3px)}
-#cLauncher small{display:block;font:500 .42rem Arial,sans-serif;letter-spacing:.28em;color:#cbb28a}
+#cLauncher svg{width:26px;height:26px;fill:#7fd6a4}
+#cLauncher .c-label{position:absolute;right:66px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#1e2b22;color:#fff;font:500 .78rem Arial,Helvetica,sans-serif;letter-spacing:.08em;padding:9px 14px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);pointer-events:none}
 #cLauncher .c-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#b08d57;border:2px solid #faf6ef;animation:cPulse 2s infinite}
 @keyframes cPulse{0%{box-shadow:0 0 0 0 rgba(176,141,87,.55)}70%{box-shadow:0 0 0 9px rgba(176,141,87,0)}100%{box-shadow:0 0 0 0 rgba(176,141,87,0)}}
-#cPanel{position:fixed;right:20px;bottom:92px;z-index:95;width:min(392px,calc(100vw - 32px));height:min(620px,calc(100dvh - 120px));background:#faf6ef;border:1px solid #e3d8c6;border-radius:22px;box-shadow:0 34px 80px -24px rgba(20,16,12,.55);display:none;flex-direction:column;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#211a13}
+#cPanel{position:fixed;right:20px;bottom:88px;z-index:95;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100dvh - 112px));min-height:420px;padding:0;margin:0;background:#faf6ef;border:1px solid #e3d8c6;border-radius:22px;box-shadow:0 34px 80px -24px rgba(20,16,12,.55);display:none;flex-direction:column;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#211a13;box-sizing:border-box}
 #cPanel.open{display:flex;animation:cUp .35s ease both}
 @keyframes cUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.c-head{background:#211a13;color:#faf6ef;padding:18px 18px 15px;display:flex;align-items:flex-start;gap:12px}
+.c-head{flex:none;background:#211a13;color:#faf6ef;padding:18px 18px 15px;display:flex;align-items:flex-start;gap:12px}
 .c-head .c-mono{width:44px;height:44px;border:1px solid rgba(203,178,138,.7);border-radius:50%;display:grid;place-items:center;font:600 .82rem Georgia,serif;flex:none}
 .c-head h3{font:500 1.28rem Georgia,serif;margin:0;line-height:1.1}
 .c-head p{margin:3px 0 0;font-size:.74rem;color:#d8c9ae;letter-spacing:.04em}
@@ -552,7 +550,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.bo
 .c-online i{width:7px;height:7px;border-radius:50%;background:#8fce9f;display:block}
 .c-head-btns{margin-left:auto;display:flex;gap:6px}
 .c-head-btns button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(250,246,239,.35);background:transparent;color:#faf6ef;cursor:pointer;font-size:1rem;line-height:1}
-#cMsgs{flex:1;overflow-y:auto;padding:18px 16px 10px;background:linear-gradient(180deg,#faf6ef,#f4ecdd);scroll-behavior:smooth}
+#cMsgs{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px 16px 10px;background:linear-gradient(180deg,#faf6ef,#f4ecdd);scroll-behavior:smooth}
 .c-row{display:flex;margin:0 0 12px}
 .c-row.me{justify-content:flex-end}
 .c-bub{max-width:86%;padding:12px 14px;border-radius:18px;font-size:.9rem;line-height:1.5;white-space:pre-line;word-break:break-word}
@@ -571,24 +569,24 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.bo
 .c-typing i{width:7px;height:7px;border-radius:50%;background:#b08d57;animation:cBlink 1s infinite}
 .c-typing i:nth-child(2){animation-delay:.18s}.c-typing i:nth-child(3){animation-delay:.36s}
 @keyframes cBlink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.c-foot{border-top:1px solid #e3d8c6;background:#faf6ef;padding:12px}
-.c-inputrow{display:flex;gap:9px}
+.c-foot{flex:none;border-top:1px solid #e3d8c6;background:#faf6ef;padding:12px}
+.c-inputrow{display:flex;gap:9px;padding:0;margin:0;border:0;background:transparent;align-items:center}
 #cInput{flex:1;border:1px solid #d9cbb2;border-radius:999px;padding:13px 16px;font-size:.92rem;background:#fff;color:#211a13;outline:none;min-width:0}
 #cInput:focus{border-color:#b08d57}
 #cSend{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:#211a13;color:#faf6ef;cursor:pointer;font-size:1.05rem}
 .c-clear{display:block;margin:9px auto 0;background:none;border:0;color:#8a7a63;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 @media(max-width:767px){
- #cPanel{right:0;left:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ #cPanel{right:0;left:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;min-height:0;padding:0;border-radius:0;border:0}
  #cLauncher{right:16px}
- .wa-float{right:16px!important}
 }
+@media(max-width:420px){#cLauncher .c-label{font-size:.7rem;padding:8px 11px;right:64px}}
 @media(prefers-reduced-motion:reduce){#cPanel.open,#cLauncher .c-dot,.c-typing i{animation:none}}
 </style>
-<button id="cLauncher" type="button" aria-label="Open 936 Beauty Concierge chat"><span>936<small>CHAT</small></span><span class="c-dot" aria-hidden="true"></span></button>
-<section id="cPanel" role="dialog" aria-label="936 Beauty Concierge" aria-hidden="true">
+<button id="cLauncher" type="button" aria-label="Open Studio AI Chatbot" title="Studio AI Chatbot"><span class="c-label">Studio AI Chatbot</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.2 3.8 6.7L5 22l3.9-2c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3zm-4.2 6.2c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm4.2 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm4.2 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z"/></svg><span class="c-dot" aria-hidden="true"></span></button>
+<section id="cPanel" role="dialog" aria-label="Studio AI Chatbot" aria-hidden="true">
  <div class="c-head">
   <div class="c-mono">936</div>
-  <div><h3>936 Beauty Concierge</h3><p>Your Personal Salon Assistant</p><span class="c-online"><i></i>Demo Assistant</span></div>
+  <div><h3>Studio AI Chatbot</h3><p>Your Personal Salon Assistant</p><span class="c-online"><i></i>Demo Assistant</span></div>
   <div class="c-head-btns"><button id="cMin" type="button" aria-label="Minimise chat">–</button><button id="cClose" type="button" aria-label="Close chat">✕</button></div>
  </div>
  <div id="cMsgs" aria-live="polite"></div>
@@ -722,7 +720,7 @@ function handle(text){
 }
 function welcome(){
  msgs.innerHTML="";state.step=null;state.data={};
- addMsg("Hello! Welcome to Studio 936 ✨\n\nI'm your Beauty Concierge. I can help you explore our services, discover products, learn about our branches and enquire about appointments.\n\nHow can I assist you today?",false);
+ addMsg("Hello! Welcome to Studio 936 ✨\n\nI'm your Studio AI Chatbot. I can help you explore our services, discover products, learn about our branches and enquire about appointments.\n\nHow can I assist you today?",false);
  addQuick(MAIN_QUICK);
 }
 function openPanel(){
