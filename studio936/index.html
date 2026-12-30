@@ -8,6 +8,12 @@
 <meta property="og:title" content="Studio 936 — Luxury Salon, Rohini">
 <meta property="og:description" content="Where confidence rises, beauty follows. Hair, bridal, makeup, skin & nails in Rohini, New Delhi.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://imohiitdev.github.io/studio936/">
+<meta property="og:site_name" content="Studio 936">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#211c16">
+<link rel="canonical" href="https://imohiitdev.github.io/studio936/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211c16'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='24' fill='%23e9dcc4' text-anchor='middle'%3E936%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -213,7 +219,31 @@ form{padding:28px 22px}
 html{scroll-behavior:auto}
 .reveal{opacity:1;transform:none}
 }
+
+/* QA refinements */
+section[id],div[id="contact"]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}
+.eyebrow,.svc-num,.prod-cat,.branch .tag{color:#7a5c33}
+.hero-meta div span,.svc-tags,.contact-line span,.note{color:#6f6152}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;animation:none}
+.reveal.in{opacity:1;transform:none}
+.prod .sample{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--champagne);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#7a5c33;vertical-align:2px}
+.gal .cap{position:absolute;inset:auto 0 0;padding:38px 20px 16px;text-align:left;background:linear-gradient(transparent,rgba(20,16,12,.82));color:var(--ivory);font-family:var(--serif);font-size:1.25rem;opacity:0;transition:.4s}
+.gal:hover .cap,.gal:focus-visible .cap{opacity:1}
+@media(hover:none){.gal .cap{opacity:1}}
+@media(max-width:1020px){.svc-grid .svc:last-child{grid-column:span 2}.svc-grid .svc:last-child .ph{aspect-ratio:21/9}}
+@media(max-width:600px){
+ section{padding:64px 0}.sec-head{margin-bottom:38px}
+ .hero-copy{padding:124px 6vw 48px}.hero-copy h1{font-size:2.9rem}
+ .hero-img{min-height:54svh}.hero-badge{left:16px;right:16px;bottom:16px;max-width:none}
+ .svc-grid .svc:last-child{grid-column:span 1}.svc-grid .svc:last-child .ph{aspect-ratio:4/3}
+ .branch{padding:30px 24px}.why{padding:30px 24px}
+ .quote{margin-top:56px}.mobile-menu a{font-size:2rem}
+ .lb-btn{width:44px;height:44px}.lb-prev{left:8px}.lb-next{right:8px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <header id="header"><div class="wrap bar">
@@ -242,12 +272,12 @@ html{scroll-behavior:auto}
 <div class="hero-meta fade-up d4">
 <div><b>7</b><span>Service Lines</span></div>
 <div><b>11–9</b><span>Open Every Day</span></div>
-<div><b>S.24</b><span>Rohini, New Delhi</span></div>
+<div><b>Sector 24</b><span>Rohini, New Delhi</span></div>
 </div>
 </div>
 <div class="hero-img">
 <img data-asset="e8dd2330" alt="Stylist finishing voluminous waves on a client inside an elegant salon" fetchpriority="high">
-<div class="hero-badge"><b>Sector 24, Rohini</b><span>Near Best Mega Mall · Open today till 9 PM</span></div>
+<div class="hero-badge"><b>Sector 24, Rohini</b><span id="heroHours">Near Best Mega Mall · Open daily 11 AM – 9 PM</span></div>
 </div>
 </section>
 
@@ -301,7 +331,7 @@ html{scroll-behavior:auto}
 <div class="why-grid reveal" id="whyGrid"></div>
 <blockquote class="quote reveal">
 <p>“My experience at Studio 936 Luxury Salon has been the best in months. Their team understands hospitality at its finest, and the quality of beauty services is exceptional.”</p>
-<cite>— A Studio 936 Guest</cite>
+<cite>— A Studio 936 Guest, via studio936.in</cite>
 </blockquote>
 </div></section>
 
@@ -365,7 +395,7 @@ html{scroll-behavior:auto}
 </div>
 <div class="foot-bottom">
 <span>© <span id="year"></span> Studio 936 Luxury Salon. All rights reserved.</span>
-<span><a href="#book">Privacy Policy</a> · Crafted by Nexora</span>
+<span>Crafted by Nexora</span>
 </div>
 </div></footer>
 
@@ -433,10 +463,10 @@ svcGrid.appendChild(card);});
 var prodGrid=document.getElementById("prodGrid");
 PRODUCTS.forEach(function(p){
 var msg=encodeURIComponent("Hello Studio 936, I'd like to enquire about the "+p.name+" ("+p.cat+"). Is it available at the salon?");
-prodGrid.appendChild(el('<article class="prod reveal"><div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+p.alt+'"></div><div class="prod-body"><span class="prod-cat">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">Enquire on WhatsApp →</a></div></article>'));});
+prodGrid.appendChild(el('<article class="prod reveal"><div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+p.alt+'"></div><div class="prod-body"><span class="prod-cat">'+p.cat+'</span><span class="sample">Sample</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">Enquire on WhatsApp →</a></div></article>'));});
 var galGrid=document.getElementById("galGrid"),lbIndex=0;
 GALLERY.forEach(function(g,i){
-var fig=el('<button type="button" class="gal '+g.cls+'" aria-label="View '+g.cap+'"><img loading="lazy" src="'+g.img+'" alt="'+g.cap+'"><figcaption>'+g.cap+'</figcaption></button>');
+var fig=el('<button type="button" class="gal '+g.cls+'" aria-label="View '+g.cap+'"><img loading="lazy" src="'+g.img+'" alt="'+g.cap+'"><span class="cap">'+g.cap+'</span></button>');
 fig.addEventListener("click",function(){openLB(i);});
 galGrid.appendChild(fig);});
 var lb=document.getElementById("lightbox");
@@ -458,20 +488,20 @@ WHY.forEach(function(w,i){whyGrid.appendChild(el('<div class="why"><span class="
 var branchGrid=document.getElementById("branchGrid");
 BRANCHES.forEach(function(b){
 var msg=encodeURIComponent("Hello Studio 936 ("+b.name+"), I'd like to book an appointment.");
-branchGrid.appendChild(el('<article class="branch reveal'+(b.flag?" flag":"")+'"><span class="tag">'+b.tag+'</span><h3>'+b.name+'</h3><p>'+b.addr+'</p><div class="hrs">Open daily · 11 AM – 9 PM</div><div class="acts"><a href="'+b.dir+'" target="_blank" rel="noopener">'+(b.flag?"Get Directions":"Ask on WhatsApp")+'</a>'+(b.flag?'<a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">Book Here</a>':"")+'</div></article>'));});
+branchGrid.appendChild(el('<article class="branch reveal'+(b.flag?" flag":"")+'"><span class="tag">'+b.tag+'</span><h3>'+b.name+'</h3><p>'+b.addr+'</p>'+(b.flag?'<div class="hrs">Open daily · 11 AM – 9 PM</div>':'<div class="hrs">Opening details coming soon</div>')+'<div class="acts"><a href="'+b.dir+'" target="_blank" rel="noopener">'+(b.flag?"Get Directions":"Ask on WhatsApp")+'</a>'+(b.flag?'<a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">Book Here</a>':"")+'</div></article>'));});
 var foot=document.getElementById("footServices");
 var fService=document.getElementById("fService"),fBranch=document.getElementById("fBranch"),fTime=document.getElementById("fTime");
 SERVICES.forEach(function(s){
 foot.appendChild(el('<li><a href="#services">'+s.name+'</a></li>'));
 var o=document.createElement("option");o.value=s.name;o.textContent=s.name;fService.appendChild(o);});
 BRANCHES.forEach(function(b){
-var o=document.createElement("option");o.value=b.name;o.textContent="Studio 936 — "+b.name;fBranch.appendChild(o);});
+var o=document.createElement("option");o.value=b.name;o.textContent="Studio 936 — "+b.name+(b.flag?"":" (Coming Soon)");o.disabled=!b.flag;fBranch.appendChild(o);});
 for(var h=11;h<=20;h++){[0,30].forEach(function(m){
 var hr=h>12?h-12:h,ap=h>=12?"PM":"AM";
 var label=hr+":"+(m===0?"00":"30")+" "+ap;
 var o=document.createElement("option");o.value=label;o.textContent=label;fTime.appendChild(o);});}
 var dateInput=document.getElementById("fDate");
-dateInput.min=new Date().toISOString().split("T")[0];
+var _now=new Date();dateInput.min=_now.getFullYear()+"-"+String(_now.getMonth()+1).padStart(2,"0")+"-"+String(_now.getDate()).padStart(2,"0");
 var header=document.getElementById("header");
 window.addEventListener("scroll",function(){header.classList.toggle("scrolled",window.scrollY>30);},{passive:true});
 var burger=document.getElementById("burger");
@@ -481,7 +511,7 @@ burger.setAttribute("aria-expanded",open);
 burger.setAttribute("aria-label",open?"Close menu":"Open menu");
 document.body.style.overflow=open?"hidden":"";});
 document.querySelectorAll(".mobile-menu a").forEach(function(a){
-a.addEventListener("click",function(){document.body.classList.remove("menu-open");document.body.style.overflow="";});});
+a.addEventListener("click",function(){document.body.classList.remove("menu-open");document.body.style.overflow="";burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");});});
 var io=new IntersectionObserver(function(entries){
 entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
@@ -505,7 +535,7 @@ if(!ok){var first=document.querySelector(".field.invalid input,.field.invalid se
 var niceDate=new Date(date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 var text="Hello Studio 936, I'd like to request an appointment.\n\nName: "+name+"\nPhone: "+phone+(email?"\nEmail: "+email:"")+"\nBranch: "+branch+"\nService: "+service+"\nPreferred: "+niceDate+" at "+time+(msg?"\nNote: "+msg:"");
 var box=document.getElementById("formSuccess");
-box.innerHTML="<b>Almost there, "+name.split(" ")[0]+" ✦</b>Your request is ready — WhatsApp is opening with your details pre-filled. Just press send, and the studio will confirm your "+service+" appointment at "+branch+".";
+box.textContent="";var _b=document.createElement("b");_b.textContent="Almost there, "+name.split(" ")[0]+" ✦";box.appendChild(_b);box.appendChild(document.createTextNode("Your request is ready — WhatsApp is opening with your details pre-filled. Just press send, and the studio will confirm your "+service+" appointment at "+branch+"."));
 box.classList.add("show");
 box.scrollIntoView({behavior:"smooth",block:"center"});
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank");});
@@ -513,6 +543,8 @@ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank");});
 document.getElementById(id).addEventListener("input",function(){setInvalid(id,false);});
 document.getElementById(id).addEventListener("change",function(){setInvalid(id,false);});});
 document.getElementById("year").textContent=new Date().getFullYear();
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("menu-open")){document.body.classList.remove("menu-open");document.body.style.overflow="";burger.setAttribute("aria-expanded","false");burger.focus();}});
+(function(){var hr=new Date().getHours();var el2=document.getElementById("heroHours");if(el2)el2.textContent="Near Best Mega Mall · "+(hr>=11&&hr<21?"Open now · till 9 PM today":"Open daily 11 AM – 9 PM");})();
 </script>
 <script>document.querySelectorAll("img[data-asset]").forEach(function(i){i.src=ASSETS[i.getAttribute("data-asset")];});</script>
 </body>
