@@ -54,6 +54,9 @@ nav.desk a:hover::after{width:100%}
 nav.desk .btn{padding:12px 24px}
 .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative;z-index:70}
 .burger span{display:block;width:26px;height:1.5px;background:var(--ink);margin:7px auto;transition:.35s}
+body.menu-open header{z-index:80;background:transparent;box-shadow:none;backdrop-filter:none}
+body.menu-open .logo{color:var(--ivory)}
+body.menu-open .logo small{color:var(--champagne)}
 body.menu-open .burger span{background:var(--ivory)}
 body.menu-open .burger span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
 body.menu-open .burger span:nth-child(2){opacity:0}
