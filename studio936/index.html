@@ -329,14 +329,6 @@ section[id],div[id="contact"]{scroll-margin-top:84px}
 <p class="note" style="color:rgba(250,246,239,.55)">Preview imagery shown for this demo — Studio 936's own photography will take its place at launch.</p>
 </div></section>
 
-<section id="why"><div class="wrap">
-<div class="sec-head reveal"><p class="eyebrow">Why Studio 936</p><h2>A calmer kind of <em>luxury</em></h2></div>
-<div class="why-grid reveal" id="whyGrid"></div>
-<blockquote class="quote reveal">
-<p>“My experience at Studio 936 Luxury Salon has been the best in months. Their team understands hospitality at its finest, and the quality of beauty services is exceptional.”</p>
-<cite>— A Studio 936 Guest, via studio936.in</cite>
-</blockquote>
-</div></section>
 
 <section class="branches" id="branches"><div class="wrap">
 <div class="sec-head reveal"><p class="eyebrow">Visit Us</p>
@@ -441,12 +433,6 @@ var GALLERY=[
 {img:ASSETS["4ab145f3"],cap:"Inside the studio",cls:""},
 {img:ASSETS["36fdc273"],cap:"The product edit",cls:""}
 ];
-var WHY=[
-{t:"In the Heart of Rohini",d:"Sector 24, near Best Mega Mall — easy to reach, open every single day."},
-{t:"Craft Over Rush",d:"Beauty crafted with skill and intention — never rushed, never generic."},
-{t:"Complete Beauty House",d:"Hair, skin, makeup, bridal and nails under one roof, one team."},
-{t:"Hospitality First",d:"Guests call it hospitality at its finest — exceptional quality, wonderfully reasonable."}
-];
 var BRANCHES=[
 {tag:"Flagship Studio",name:"Rohini Sector 24",flag:true,addr:"Ground Floor, HN-141, near Best Mega Mall, Pocket 19, Sector 24, Rohini, New Delhi – 110085",dir:"https://share.google/eeYcyojmEHXsvXtqp"},
 {tag:"Coming Soon",name:"Second Branch",flag:false,addr:"Our second Studio 936 branch is being prepared. Address and opening details will be announced here — message us on WhatsApp for the latest.",dir:"https://wa.me/919554969594?text=Hello%20Studio%20936%2C%20please%20share%20details%20of%20your%20second%20branch."}
@@ -485,8 +471,6 @@ if(!lb.classList.contains("open"))return;
 if(e.key==="Escape")closeLB();
 if(e.key==="ArrowLeft")document.getElementById("lbPrev").click();
 if(e.key==="ArrowRight")document.getElementById("lbNext").click();});
-var whyGrid=document.getElementById("whyGrid");
-WHY.forEach(function(w,i){whyGrid.appendChild(el('<div class="why"><span class="n">— 0'+(i+1)+'</span><h3>'+w.t+'</h3><p>'+w.d+'</p></div>'));});
 var branchGrid=document.getElementById("branchGrid");
 BRANCHES.forEach(function(b){
 var msg=encodeURIComponent("Hello Studio 936 ("+b.name+"), I'd like to book an appointment.");
