@@ -297,7 +297,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 .bar-actions{display:flex;align-items:center;gap:10px}
 html[data-theme="dark"]{color-scheme:dark;--ivory:#161210;--ivory2:#1e1914;--champagne:#e9dcc4;--taupe:#b3a189;--ink:#f3ecdf;--ink2:#d6c8b2;--gold:#c9a35f;--gold-d:#dcbc7f;--line:rgba(250,246,239,.16);--white:#221b15}
 html[data-theme="dark"] body{background:var(--ivory);color:var(--ink)}
-html[data-theme="dark"] header.scrolled{background:rgba(22,18,16,.94);box-shadow:0 1px 0 var(--line)}
+html[data-theme="dark"] header,html[data-theme="dark"] header.scrolled{background:rgba(22,18,16,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:#faf6ef}
+html[data-theme="dark"] header .bar{padding:13px 0}
+html[data-theme="dark"] header .logo,html[data-theme="dark"] header nav.desk a{color:#faf6ef}
+html[data-theme="dark"] header .burger span{background:#faf6ef}
 html[data-theme="dark"] .marquee,html[data-theme="dark"] .gallery,html[data-theme="dark"] footer,html[data-theme="dark"] .mobile-menu{background:#100d0a;color:#faf6ef}
 html[data-theme="dark"] .branch.flag{background:#100d0a;color:#faf6ef;border:1px solid var(--line)}
 html[data-theme="dark"] .hero{background:#100d0a;color:#faf6ef}
